@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experience Bridge | Retirees Mentoring Students</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Additional styles */
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .about-image img {
+            width: 100%;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+        
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .feature-card {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        /* How It Works Section */
+        .steps-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 2rem;
+            margin-top: 3rem;
+            position: relative;
+        }
+        
+        .steps-container::before {
+            content: '';
+            position: absolute;
+            top: 60px;
+            left: 10%;
+            right: 10%;
+            height: 3px;
+            background: var(--primary);
+            z-index: 1;
+        }
+        
+        .step {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            flex: 1;
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .step-content {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            height: 100%;
+        }
+        
+        /* Search Bar */
+        .search-container {
+            max-width: 600px;
+            margin: 3rem auto;
+            text-align: center;
+        }
+        
+        .search-bar {
+            display: flex;
+            background: white;
+            border-radius: 50px;
+            padding: 5px;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .search-bar input {
+            flex: 1;
+            border: none;
+            padding: 15px 20px;
+            font-size: 1rem;
+            border-radius: 50px 0 0 50px;
+            outline: none;
+        }
+        
+        .search-bar button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 0 50px 50px 0;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .search-bar button:hover {
+            background: var(--primary-dark);
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 992px) {
+            .about-content,
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .steps-container {
+                flex-direction: column;
+            }
+            
+            .steps-container::before {
+                display: none;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+        
+        /* Active Navigation Link */
+        .nav-links a.active {
+            color: var(--primary);
+            font-weight: 600;
+            position: relative;
+        }
+        
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-bridge"></i>
+                <span>Experience Bridge</span>
+            </div>
+            <div class="nav-links">
+                <a href="#home" class="active">Home</a>
+                <a href="#about">About</a>
+                <a href="#how-it-works">How it Works</a>
+                <button class="btn-login" id="loginBtn">Login</button>
+                <button class="btn-signup" id="signupBtn">Sign Up</button>
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Bridging Experience with Aspiration</h1>
+                <p class="subtitle">Retired professionals guiding students toward successful careers. Join our mentorship community today.</p>
+                
+                <!-- Search Bar -->
+                <div class="search-container">
+                    <div class="search-bar">
+                        <input type="text" id="searchInput" placeholder="Find mentors by expertise or industry...">
+                        <button onclick="performSearch()">
+                            <i class="fas fa-search"></i> Search
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="hero-buttons">
+                    <button class="btn-primary" id="heroSignup">
+                        <i class="fas fa-user-plus"></i> Join Now
+                    </button>
+                    <button class="btn-secondary" id="heroLogin">
+                        <i class="fas fa-sign-in-alt"></i> Sign In
+                    </button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <h3>500+</h3>
+                        <p>Expert Mentors</p>
+                    </div>
+                    <div class="stat">
+                        <h3>40+</h3>
+                        <p>Expertise Fields</p>
+                    </div>
+                    <div class="stat">
+                        <h3>95%</h3>
+                        <p>Success Rate</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Mentorship">
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Experience Bridge</h2>
+                <p>Connecting decades of experience with fresh career aspirations</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="About Us">
+                </div>
+                <div class="about-text">
+                    <h3>Our Vision</h3>
+                    <p>At Experience Bridge, we believe wisdom should be passed forward. Our platform creates meaningful connections between retired professionals with valuable industry experience and students seeking career guidance.</p>
+                    <p>We bridge the generational gap, turning experience into mentorship and aspiration into achievement.</p>
+                    
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <i class="fas fa-handshake"></i>
+                            <h4>Direct Mentorship</h4>
+                            <p>One-on-one guidance from industry veterans</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-calendar-check"></i>
+                            <h4>Flexible Sessions</h4>
+                            <p>Connect at your convenience, online or offline</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-shield-alt"></i>
+                            <h4>Verified Community</h4>
+                            <p>Safe and secure platform for all users</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="section" id="how-it-works" style="background: #f8f9ff;">
+        <div class="container">
+            <div class="section-title">
+                <h2>How Experience Bridge Works</h2>
+                <p>Simple steps to start your mentorship journey</p>
+            </div>
+            
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <i class="fas fa-user-plus" style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                        <h3>Sign Up</h3>
+                        <p>Register as a student seeking guidance or a retiree ready to mentor</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <i class="fas fa-tasks" style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                        <h3>Select Expertise</h3>
+                        <p>Retirees choose from 40+ consultation fields. Students specify interests</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <i class="fas fa-search" style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                        <h3>Find Match</h3>
+                        <p>Our system connects you with compatible mentors/students</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <i class="fas fa-comments" style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                        <h3>Start Mentoring</h3>
+                        <p>Schedule sessions, share knowledge, and guide careers</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background: var(--dark); color: white; padding: 3rem 0; margin-top: 4rem;">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 3rem;">
+                <div>
+                    <div class="logo" style="color: white; margin-bottom: 1rem;">
+                        <i class="fas fa-bridge"></i>
+                        <span>Experience Bridge</span>
+                    </div>
+                    <p>Bridging experience with aspiration for career success.</p>
+                </div>
+                
+                <div>
+                    <h4 style="margin-bottom: 1rem;">Quick Links</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 0.5rem;"><a href="#home" style="color: white; text-decoration: none;">Home</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#about" style="color: white; text-decoration: none;">About</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#how-it-works" style="color: white; text-decoration: none;">How it Works</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 style="margin-bottom: 1rem;">Contact</h4>
+                    <p><i class="fas fa-envelope" style="margin-right: 0.5rem;"></i> contact@experiencebridge.com</p>
+                    <p><i class="fas fa-phone" style="margin-right: 0.5rem;"></i> +1 (555) 123-4567</p>
+                    <p><i class="fas fa-map-marker-alt" style="margin-right: 0.5rem;"></i> 123 Mentor Avenue, Bridge City</p>
+                </div>
+                
+                <div>
+                    <h4 style="margin-bottom: 1rem;">Join Newsletter</h4>
+                    <div style="display: flex; margin-bottom: 1rem;">
+                        <input type="email" id="newsletterEmail" placeholder="Your email" style="flex: 1; padding: 10px; border: none; border-radius: 4px 0 0 4px;">
+                        <button onclick="subscribeNewsletter()" style="background: var(--primary); color: white; border: none; padding: 10px 15px; border-radius: 0 4px 4px 0; cursor: pointer;">Subscribe</button>
+                    </div>
+                    <div>
+                        <a href="#" style="color: white; margin-right: 1rem; font-size: 1.2rem;"><i class="fab fa-facebook"></i></a>
+                        <a href="#" style="color: white; margin-right: 1rem; font-size: 1.2rem;"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" style="color: white; font-size: 1.2rem;"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1);">
+                <p>© 2024 Experience Bridge. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Welcome to Experience Bridge</h2>
+            <p class="modal-subtitle">Choose how you want to login</p>
+            
+            <div class="user-type-selector">
+                <div class="user-type active" data-type="student">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>Student</h3>
+                    <p>Seeking career guidance</p>
+                </div>
+                <div class="user-type" data-type="retiree">
+                    <i class="fas fa-user-tie"></i>
+                    <h3>Retiree</h3>
+                    <p>Ready to mentor</p>
+                </div>
+            </div>
+
+            <form id="loginForm">
+                <input type="hidden" id="userType" value="student">
+                
+                <div class="form-group">
+                    <label for="loginEmail">
+                        <i class="fas fa-envelope"></i> Email Address
+                    </label>
+                    <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="loginPassword">
+                        <i class="fas fa-lock"></i> Password
+                    </label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                    <span class="toggle-password">
+                        <i class="fas fa-eye"></i>
+                    </span>
+                </div>
+
+                <div class="form-options">
+                    <label class="checkbox">
+                        <input type="checkbox" id="rememberMe">
+                        <span>Remember me</span>
+                    </label>
+                    <a href="#" class="forgot-password" onclick="forgotPassword()">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn-primary btn-block">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+
+                <div class="divider">
+                    <span>or continue with</span>
+                </div>
+
+                <div class="social-login">
+                    <button type="button" class="btn-social google" onclick="socialLogin('google')">
+                        <i class="fab fa-google"></i> Google
+                    </button>
+                    <button type="button" class="btn-social linkedin" onclick="socialLogin('linkedin')">
+                        <i class="fab fa-linkedin"></i> LinkedIn
+                    </button>
+                </div>
+
+                <p class="switch-form">
+                    Don't have an account? <a href="#" id="switchToSignup">Sign up here</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal" id="signupModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Join Experience Bridge</h2>
+            <p class="modal-subtitle">Select your role to begin</p>
+            
+            <div class="user-type-selector">
+                <div class="user-type active" data-type="student">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>Student</h3>
+                    <p>Get career guidance</p>
+                </div>
+                <div class="user-type" data-type="retiree">
+                    <i class="fas fa-user-tie"></i>
+                    <h3>Retiree</h3>
+                    <p>Become a mentor</p>
+                </div>
+            </div>
+
+            <form id="signupForm">
+                <input type="hidden" id="signupUserType" value="student">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">
+                            <i class="fas fa-user"></i> First Name
+                        </label>
+                        <input type="text" id="firstName" placeholder="Enter first name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">
+                            <i class="fas fa-user"></i> Last Name
+                        </label>
+                        <input type="text" id="lastName" placeholder="Enter last name" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="signupEmail">
+                        <i class="fas fa-envelope"></i> Email Address
+                    </label>
+                    <input type="email" id="signupEmail" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="signupPassword">
+                        <i class="fas fa-lock"></i> Create Password
+                    </label>
+                    <input type="password" id="signupPassword" placeholder="Create a strong password" required>
+                    <div class="password-strength">
+                        <span class="strength-bar"></span>
+                        <span class="strength-bar"></span>
+                        <span class="strength-bar"></span>
+                        <span class="strength-bar"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">
+                        <i class="fas fa-lock"></i> Confirm Password
+                    </label>
+                    <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox">
+                        <input type="checkbox" id="terms" required>
+                        <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-primary btn-block">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </button>
+
+                <div class="divider">
+                    <span>or sign up with</span>
+                </div>
+
+                <div class="social-login">
+                    <button type="button" class="btn-social google" onclick="socialSignup('google')">
+                        <i class="fab fa-google"></i> Google
+                    </button>
+                    <button type="button" class="btn-social linkedin" onclick="socialSignup('linkedin')">
+                        <i class="fab fa-linkedin"></i> LinkedIn
+                    </button>
+                </div>
+
+                <p class="switch-form">
+                    Already have an account? <a href="#" id="switchToLogin">Login here</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Navigation functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('.nav-links a').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId.startsWith('#')) {
+                        const targetElement = document.querySelector(targetId);
+                        if (targetElement) {
+                            // Update active navigation link
+                            document.querySelectorAll('.nav-links a').forEach(link => {
+                                link.classList.remove('active');
+                            });
+                            this.classList.add('active');
+                            
+                            // Scroll to section
+                            window.scrollTo({
+                                top: targetElement.offsetTop - 80,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+            
+            // Set active nav link based on scroll position
+            window.addEventListener('scroll', function() {
+                const sections = ['home', 'about', 'how-it-works'];
+                const scrollPosition = window.scrollY + 100;
+                
+                sections.forEach(section => {
+                    const element = document.getElementById(section);
+                    if (element) {
+                        const top = element.offsetTop;
+                        const bottom = top + element.offsetHeight;
+                        
+                        if (scrollPosition >= top && scrollPosition < bottom) {
+                            document.querySelectorAll('.nav-links a').forEach(link => {
+                                link.classList.remove('active');
+                                if (link.getAttribute('href') === `#${section}`) {
+                                    link.classList.add('active');
+                                }
+                            });
+                        }
+                    }
+                });
+            });
+            
+            // Search functionality
+            window.performSearch = function() {
+                const searchTerm = document.getElementById('searchInput').value;
+                if (searchTerm.trim()) {
+                    alert(`Searching for mentors in: ${searchTerm}\n\nIn the full version, this would filter mentors by expertise.`);
+                } else {
+                    alert('Please enter a search term');
+                }
+            };
+            
+            // Press Enter to search
+            document.getElementById('searchInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+            
+            // Mobile menu toggle
+            document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+                const navLinks = document.querySelector('.nav-links');
+                navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            });
+            
+            // Newsletter subscription
+            window.subscribeNewsletter = function() {
+                const email = document.getElementById('newsletterEmail').value;
+                if (email && email.includes('@')) {
+                    alert(`Thank you for subscribing to Experience Bridge newsletter!\nEmail: ${email}`);
+                    document.getElementById('newsletterEmail').value = '';
+                } else {
+                    alert('Please enter a valid email address');
+                }
+            };
+            
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.nav-links') && !e.target.closest('.mobile-menu-btn')) {
+                    if (window.innerWidth <= 768) {
+                        document.querySelector('.nav-links').style.display = 'none';
+                    }
+                }
+            });
+            
+            // Adjust mobile menu on window resize
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 768) {
+                    document.querySelector('.nav-links').style.display = 'flex';
+                } else {
+                    document.querySelector('.nav-links').style.display = 'none';
+                }
+            });
+            
+            // Modal functionality
+            const loginBtn = document.getElementById('loginBtn');
+            const signupBtn = document.getElementById('signupBtn');
+            const heroLogin = document.getElementById('heroLogin');
+            const heroSignup = document.getElementById('heroSignup');
+            const loginModal = document.getElementById('loginModal');
+            const signupModal = document.getElementById('signupModal');
+            const closeModalButtons = document.querySelectorAll('.close-modal');
+            const switchToSignup = document.getElementById('switchToSignup');
+            const switchToLogin = document.getElementById('switchToLogin');
+            
+            // Open Login Modal
+            function openLoginModal() {
+                loginModal.style.display = 'flex';
+                signupModal.style.display = 'none';
+                document.body.style.overflow = 'hidden';
+            }
+            
+            // Open Signup Modal
+            function openSignupModal() {
+                signupModal.style.display = 'flex';
+                loginModal.style.display = 'none';
+                document.body.style.overflow = 'hidden';
+            }
+            
+            // Close Modal
+            function closeModal() {
+                loginModal.style.display = 'none';
+                signupModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+            
+            // Event Listeners
+            if (loginBtn) loginBtn.addEventListener('click', openLoginModal);
+            if (signupBtn) signupBtn.addEventListener('click', openSignupModal);
+            if (heroLogin) heroLogin.addEventListener('click', openLoginModal);
+            if (heroSignup) heroSignup.addEventListener('click', openSignupModal);
+            
+            closeModalButtons.forEach(btn => {
+                btn.addEventListener('click', closeModal);
+            });
+            
+            // Close modal when clicking outside
+            window.addEventListener('click', (e) => {
+                if (e.target === loginModal || e.target === signupModal) {
+                    closeModal();
+                }
+            });
+            
+            // Switch between login and signup modals
+            if (switchToSignup) {
+                switchToSignup.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    openSignupModal();
+                });
+            }
+            
+            if (switchToLogin) {
+                switchToLogin.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    openLoginModal();
+                });
+            }
+            
+            // User type selection
+            document.querySelectorAll('.user-type').forEach(type => {
+                type.addEventListener('click', function() {
+                    const userTypeDiv = this;
+                    const type = userTypeDiv.getAttribute('data-type');
+                    
+                    // Remove active class from all
+                    userTypeDiv.parentElement.querySelectorAll('.user-type').forEach(div => {
+                        div.classList.remove('active');
+                    });
+                    
+                    // Add active class to clicked
+                    userTypeDiv.classList.add('active');
+                    
+                    // Update hidden input value
+                    if (userTypeDiv.closest('#loginModal')) {
+                        document.getElementById('userType').value = type;
+                    } else {
+                        document.getElementById('signupUserType').value = type;
+                    }
+                });
+            });
+            
+            // Demo functions
+            window.forgotPassword = function() {
+                alert('Password reset link would be sent to your email. In production, this would trigger email service.');
+            };
+            
+            window.socialLogin = function(platform) {
+                alert(`In production, this would authenticate with ${platform} OAuth`);
+            };
+            
+            window.socialSignup = function(platform) {
+                alert(`In production, this would sign up with ${platform} OAuth`);
+            };
+        });
+    </script>
+    
+    <!-- Your existing script.js for login/signup functionality -->
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!-- Add this card in dashboard-retiree.html -->
+<div class="dashboard-card">
+    <h3><i class="fas fa-star"></i> My Expertise</h3>
+    <div id="expertiseDisplay" style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem;">
+        <!-- Expertise loaded by JavaScript -->
+    </div>
+</div>
+
+<script>
+    // Add this to dashboard-retiree.html script
+    function loadExpertise() {
+        const currentUser = JSON.parse(localStorage.getItem('currentUser')) || {};
+        const expertise = currentUser.expertise || [];
+        const container = document.getElementById('expertiseDisplay');
+        
+        if (container) {
+            container.innerHTML = '';
+            expertise.forEach(item => {
+                const tag = document.createElement('span');
+                tag.textContent = item;
+                tag.style.cssText = `
+                    background: #4361ee;
+                    color: white;
+                    padding: 0.5rem 1rem;
+                    border-radius: 20px;
+                    font-size: 0.9rem;
+                `;
+                container.appendChild(tag);
+            });
+            
+            if (expertise.length === 0) {
+                container.innerHTML = '<p style="color: #666;">No expertise selected. <a href="profile-setup.html">Add expertise</a></p>';
+            }
+        }
+    }
+    
+    // Call on page load
+    document.addEventListener('DOMContentLoaded', loadExpertise);
+</script>

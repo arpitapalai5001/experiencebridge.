@@ -1,0 +1,43 @@
+<!-- Add this to the retireeFields div in profile-setup.html -->
+<div class="form-group" id="expertiseSection">
+    <label>
+        <i class="fas fa-star"></i> Areas of Expertise
+    </label>
+    <div style="margin: 1rem 0;">
+        <button type="button" class="btn-secondary" onclick="openExpertiseSelection()" style="width: 100%; padding: 12px;">
+            <i class="fas fa-list"></i> Select Consultation Fields
+        </button>
+        <div id="selectedExpertiseTags" style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; min-height: 40px; padding: 1rem; background: #f8f9ff; border-radius: 8px;">
+            <!-- Selected expertise will appear here -->
+        </div>
+    </div>
+    <input type="hidden" id="userExpertise" name="expertise">
+</div>
+
+<script>
+    // Add this JavaScript to profile-setup.html
+    let selectedExpertise = JSON.parse(localStorage.getItem('selectedExpertise')) || [];
+    
+    function openExpertiseSelection() {
+        // This function is in script.js
+        alert('Opening expertise selection... Redirecting to signup expertise modal');
+        // In production, you would reuse the same modal from script.js
+    }
+    
+    // Load expertise on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        updateExpertiseDisplay();
+    });
+    
+    function updateExpertiseDisplay() {
+        const container = document.getElementById('selectedExpertiseTags');
+        if (container) {
+            container.innerHTML = selectedExpertise.map(item => 
+                `<span style="background: #4361ee; color: white; padding: 0.25rem 0.75rem; border-radius: 15px; font-size: 0.85rem;">${item}</span>`
+            ).join('');
+            
+            // Update hidden input
+            document.getElementById('userExpertise').value = JSON.stringify(selectedExpertise);
+        }
+    }
+</script>

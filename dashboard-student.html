@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | Experience Bridge</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Student Dashboard Specific Styles */
+        .dashboard-header {
+            background: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .dashboard-main {
+            padding: 2rem 0;
+            min-height: calc(100vh - 200px);
+            background: #f5f7ff;
+        }
+        
+        .welcome-card {
+            background: linear-gradient(135deg, #4361ee, #7209b7);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(67, 97, 238, 0.3);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-card i {
+            font-size: 2.5rem;
+            color: #4361ee;
+            margin-bottom: 1rem;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #4361ee;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        @media (max-width: 992px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .mentor-search {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .search-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .filter-tag {
+            background: #f0f2ff;
+            color: #4361ee;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        
+        .filter-tag:hover, .filter-tag.active {
+            background: #4361ee;
+            color: white;
+        }
+        
+        .mentors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .mentor-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .mentor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .mentor-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .mentor-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #4361ee;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        
+        .mentor-info h4 {
+            margin: 0 0 0.25rem 0;
+            color: #333;
+        }
+        
+        .mentor-info p {
+            margin: 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .mentor-expertise {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        
+        .expertise-tag {
+            background: #f0f2ff;
+            color: #4361ee;
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+        
+        .mentor-rating {
+            color: #ffc107;
+            margin: 0.5rem 0;
+        }
+        
+        .upcoming-sessions {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .session-item {
+            background: #f8f9ff;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border-left: 4px solid #4361ee;
+        }
+        
+        .session-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .session-time {
+            background: #4361ee;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+        
+        .quick-actions {
+            display: grid;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .btn-block {
+            width: 100%;
+            justify-content: center;
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .profile-menu {
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .profile-dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            min-width: 200px;
+            z-index: 1000;
+        }
+        
+        .profile-dropdown.show {
+            display: block;
+        }
+        
+        .profile-dropdown a {
+            display: block;
+            padding: 1rem;
+            color: #333;
+            text-decoration: none;
+            transition: background 0.3s ease;
+        }
+        
+        .profile-dropdown a:hover {
+            background: #f8f9ff;
+        }
+        
+        .profile-dropdown a i {
+            margin-right: 0.5rem;
+            width: 20px;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+        }
+        
+        .empty-state i {
+            font-size: 3rem;
+            color: #ccc;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Dashboard Header -->
+    <header class="dashboard-header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-bridge"></i>
+                <span>Experience Bridge</span>
+            </div>
+            <div class="header-right">
+                <span class="welcome-text">
+                    <i class="fas fa-graduation-cap"></i> Welcome, <strong id="userName">Student</strong>!
+                </span>
+                <div class="profile-menu" onclick="toggleProfileMenu()">
+                    <div class="user-avatar">
+                        <i class="fas fa-user-circle" style="font-size: 2rem; color: #4361ee;"></i>
+                    </div>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <a href="profile-setup.html"><i class="fas fa-user"></i> My Profile</a>
+                        <a href="#"><i class="fas fa-cog"></i> Settings</a>
+                        <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dashboard Content -->
+    <main class="dashboard-main container">
+        <!-- Welcome Card -->
+        <div class="welcome-card">
+            <h1>Welcome to Your Learning Journey!</h1>
+            <p>Connect with experienced mentors to guide your career path. Your next opportunity awaits!</p>
+            <button class="btn-primary" onclick="searchMentors()">
+                <i class="fas fa-search"></i> Find Mentors
+            </button>
+        </div>
+
+        <!-- Stats Overview -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <i class="fas fa-user-tie"></i>
+                <div class="stat-number" id="mentorCount">0</div>
+                <div class="stat-label">Mentors Connected</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-calendar-check"></i>
+                <div class="stat-number" id="sessionCount">0</div>
+                <div class="stat-label">Sessions Completed</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-star"></i>
+                <div class="stat-number" id="avgRating">0.0</div>
+                <div class="stat-label">Average Rating</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-bullseye"></i>
+                <div class="stat-number" id="goalsCompleted">0</div>
+                <div class="stat-label">Goals Achieved</div>
+            </div>
+        </div>
+
+        <!-- Two Column Layout -->
+        <div class="dashboard-grid">
+            <!-- Left Column -->
+            <div>
+                <!-- Mentor Search -->
+                <div class="mentor-search">
+                    <h3><i class="fas fa-search"></i> Find Your Mentor</h3>
+                    <div class="search-bar" style="margin: 1rem 0;">
+                        <input type="text" id="mentorSearch" placeholder="Search by expertise, industry, or name...">
+                        <button onclick="searchMentors()">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="search-filters">
+                        <button class="filter-tag active" onclick="filterByExpertise('all')">All</button>
+                        <button class="filter-tag" onclick="filterByExpertise('technology')">Technology</button>
+                        <button class="filter-tag" onclick="filterByExpertise('business')">Business</button>
+                        <button class="filter-tag" onclick="filterByExpertise('finance')">Finance</button>
+                        <button class="filter-tag" onclick="filterByExpertise('healthcare')">Healthcare</button>
+                        <button class="filter-tag" onclick="filterByExpertise('legal')">Legal</button>
+                    </div>
+                </div>
+
+                <!-- Recommended Mentors -->
+                <div class="mentors-grid" id="mentorsList">
+                    <!-- Mentors will be loaded here -->
+                </div>
+
+                <!-- Upcoming Sessions -->
+                <div class="upcoming-sessions">
+                    <h3><i class="fas fa-calendar-alt"></i> Upcoming Sessions</h3>
+                    <div id="sessionsList">
+                        <!-- Sessions will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div>
+                <!-- Quick Actions -->
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+                    <div class="quick-actions">
+                        <button class="btn-primary btn-block" onclick="viewMessages()">
+                            <i class="fas fa-comments"></i> View Messages
+                        </button>
+                        <button class="btn-secondary btn-block" onclick="scheduleSession()">
+                            <i class="fas fa-calendar-plus"></i> Schedule Session
+                        </button>
+                        <button class="btn-secondary btn-block" onclick="viewGoals()">
+                            <i class="fas fa-bullseye"></i> View Goals
+                        </button>
+                        <button class="btn-secondary btn-block" onclick="editProfile()">
+                            <i class="fas fa-edit"></i> Edit Profile
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Career Goals -->
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-bullseye"></i> Career Goals</h3>
+                    <div id="goalsList">
+                        <!-- Goals will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Recent Messages -->
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-comments"></i> Recent Messages</h3>
+                    <div id="messagesList">
+                        <!-- Messages will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer style="background: #f8f9ff; padding: 2rem 0; margin-top: 3rem;">
+        <div class="container">
+            <div style="text-align: center; color: #666;">
+                <p>© 2024 Experience Bridge. Bridging experience with aspiration.</p>
+                <p>Need help? <a href="mailto:support@experiencebridge.com">Contact Student Support</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Get current user from localStorage
+        const currentUser = JSON.parse(localStorage.getItem('currentUser')) || {};
+        
+        // Check if user is logged in and is a student
+        if (!currentUser || currentUser.userType !== 'student') {
+            window.location.href = 'index.html';
+        }
+
+        // Update welcome message with user's name
+        document.getElementById('userName').textContent = currentUser.name || 'Student';
+
+        // Mock data (in real app, this would come from backend)
+        let studentData = {
+            mentorCount: 3,
+            sessionCount: 12,
+            avgRating: 4.7,
+            goalsCompleted: 5
+        };
+
+        let mentors = [
+            {
+                id: 1,
+                name: "Dr. Robert Chen",
+                profession: "Retired Finance Executive",
+                expertise: ["Financial Planning", "Investment Strategies", "Risk Management"],
+                experience: "35+ years",
+                rating: 4.9,
+                sessions: 120,
+                bio: "Former CFO with extensive experience in corporate finance and investment banking."
+            },
+            {
+                id: 2,
+                name: "Sarah Johnson",
+                profession: "Retired Software Architect",
+                expertise: ["Software Engineering", "System Design", "Cloud Architecture"],
+                experience: "28+ years",
+                rating: 4.8,
+                sessions: 95,
+                bio: "Led tech teams at Fortune 500 companies, passionate about mentoring new developers."
+            },
+            {
+                id: 3,
+                name: "Michael Williams",
+                profession: "Retired Marketing Director",
+                expertise: ["Brand Strategy", "Digital Marketing", "Consumer Behavior"],
+                experience: "30+ years",
+                rating: 4.7,
+                sessions: 87,
+                bio: "Built successful marketing campaigns for global brands. Now mentoring marketing professionals."
+            },
+            {
+                id: 4,
+                name: "Dr. Patricia Brown",
+                profession: "Retired HR Director",
+                expertise: ["Talent Management", "Leadership Development", "Organizational Culture"],
+                experience: "32+ years",
+                rating: 4.9,
+                sessions: 105,
+                bio: "Expert in human resources and organizational development. Helping shape future leaders."
+            }
+        ];
+
+        let upcomingSessions = [
+            {
+                id: 1,
+                mentorName: "Dr. Robert Chen",
+                date: "Today",
+                time: "3:00 PM - 4:00 PM",
+                topic: "Investment Portfolio Review",
+                type: "Video Call"
+            },
+            {
+                id: 2,
+                mentorName: "Sarah Johnson",
+                date: "Tomorrow",
+                time: "11:00 AM - 12:00 PM",
+                topic: "System Design Interview Prep",
+                type: "Video Call"
+            },
+            {
+                id: 3,
+                mentorName: "Michael Williams",
+                date: "Jan 20, 2024",
+                time: "2:00 PM - 3:00 PM",
+                topic: "Brand Positioning Strategy",
+                type: "Phone Call"
+            }
+        ];
+
+        let careerGoals = [
+            { id: 1, title: "Complete Career Assessment", completed: true },
+            { id: 2, title: "Connect with 3 Mentors", completed: true },
+            { id: 3, title: "Attend 5 Mentoring Sessions", completed: false },
+            { id: 4, title: "Update Resume/CV", completed: false },
+            { id: 5, title: "Prepare for Interviews", completed: false }
+        ];
+
+        let recentMessages = [
+            { from: "Dr. Robert Chen", message: "I've reviewed your portfolio. Let's discuss...", time: "2 hours ago" },
+            { from: "Sarah Johnson", message: "Great progress on the project! Next steps...", time: "1 day ago" },
+            { from: "Michael Williams", message: "Check out these resources for brand strategy...", time: "2 days ago" }
+        ];
+
+        // Initialize dashboard
+        function initializeDashboard() {
+            // Update stats
+            document.getElementById('mentorCount').textContent = studentData.mentorCount;
+            document.getElementById('sessionCount').textContent = studentData.sessionCount;
+            document.getElementById('avgRating').textContent = studentData.avgRating.toFixed(1);
+            document.getElementById('goalsCompleted').textContent = studentData.goalsCompleted;
+
+            // Load mentors
+            loadMentors();
+            
+            // Load upcoming sessions
+            loadUpcomingSessions();
+            
+            // Load career goals
+            loadCareerGoals();
+            
+            // Load messages
+            loadRecentMessages();
+        }
+
+        // Load mentors
+        function loadMentors(filter = 'all') {
+            const container = document.getElementById('mentorsList');
+            container.innerHTML = '';
+
+            let filteredMentors = mentors;
+            if (filter !== 'all') {
+                filteredMentors = mentors.filter(mentor => 
+                    mentor.expertise.some(exp => exp.toLowerCase().includes(filter)) ||
+                    mentor.profession.toLowerCase().includes(filter)
+                );
+            }
+
+            if (filteredMentors.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-user-tie"></i>
+                        <h3>No mentors found</h3>
+                        <p>Try changing your search filters</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filteredMentors.forEach(mentor => {
+                const card = document.createElement('div');
+                card.className = 'mentor-card';
+                card.innerHTML = `
+                    <div class="mentor-header">
+                        <div class="mentor-avatar">${mentor.name.charAt(0)}</div>
+                        <div class="mentor-info">
+                            <h4>${mentor.name}</h4>
+                            <p>${mentor.profession}</p>
+                            <p><small>${mentor.experience} experience</small></p>
+                        </div>
+                    </div>
+                    
+                    <div class="mentor-rating">
+                        ${'★'.repeat(Math.floor(mentor.rating))}${'☆'.repeat(5-Math.floor(mentor.rating))}
+                        <span style="color: #666; margin-left: 0.5rem;">${mentor.rating.toFixed(1)}</span>
+                    </div>
+                    
+                    <p style="font-size: 0.9rem; color: #666; margin: 0.5rem 0;">${mentor.bio}</p>
+                    
+                    <div class="mentor-expertise">
+                        ${mentor.expertise.slice(0, 3).map(exp => 
+                            `<span class="expertise-tag">${exp}</span>`
+                        ).join('')}
+                    </div>
+                    
+                    <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+                        <button class="btn-primary" onclick="viewMentor(${mentor.id})" style="flex: 1; padding: 0.5rem;">
+                            <i class="fas fa-eye"></i> View Profile
+                        </button>
+                        <button class="btn-secondary" onclick="requestSession(${mentor.id})" style="flex: 1; padding: 0.5rem;">
+                            <i class="fas fa-calendar"></i> Book Session
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Load upcoming sessions
+        function loadUpcomingSessions() {
+            const container = document.getElementById('sessionsList');
+            container.innerHTML = '';
+
+            if (upcomingSessions.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-calendar"></i>
+                        <h3>No upcoming sessions</h3>
+                        <p>Book your first session with a mentor</p>
+                    </div>
+                `;
+                return;
+            }
+
+            upcomingSessions.forEach(session => {
+                const sessionElement = document.createElement('div');
+                sessionElement.className = 'session-item';
+                sessionElement.innerHTML = `
+                    <div class="session-header">
+                        <h4 style="margin: 0;">${session.mentorName}</h4>
+                        <span class="session-time">${session.time}</span>
+                    </div>
+                    <p style="margin: 0.25rem 0;"><strong>Topic:</strong> ${session.topic}</p>
+                    <p style="margin: 0.25rem 0;"><strong>Date:</strong> ${session.date}</p>
+                    <p style="margin: 0.25rem 0 1rem 0;"><strong>Type:</strong> ${session.type}</p>
+                    <div>
+                        <button class="btn-primary" onclick="joinSession(${session.id})" style="padding: 0.5rem 1rem;">
+                            <i class="fas fa-video"></i> Join Session
+                        </button>
+                        <button class="btn-secondary" onclick="reschedule(${session.id})" style="padding: 0.5rem 1rem; margin-left: 0.5rem;">
+                            <i class="fas fa-calendar-alt"></i> Reschedule
+                        </button>
+                    </div>
+                `;
+                container.appendChild(sessionElement);
+            });
+        }
+
+        // Load career goals
+        function loadCareerGoals() {
+            const container = document.getElementById('goalsList');
+            container.innerHTML = '';
+
+            careerGoals.forEach(goal => {
+                const goalElement = document.createElement('div');
+                goalElement.style.cssText = `
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    padding: 0.75rem;
+                    border-bottom: 1px solid #eee;
+                `;
+                goalElement.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                        <input type="checkbox" ${goal.completed ? 'checked' : ''} 
+                               onchange="toggleGoal(${goal.id})"
+                               style="width: 18px; height: 18px;">
+                        <span style="${goal.completed ? 'text-decoration: line-through; color: #666;' : ''}">
+                            ${goal.title}
+                        </span>
+                    </div>
+                    ${goal.completed ? 
+                        '<span style="color: #4CAF50;"><i class="fas fa-check-circle"></i></span>' : 
+                        '<span style="color: #ff9800;"><i class="fas fa-clock"></i></span>'
+                    }
+                `;
+                container.appendChild(goalElement);
+            });
+
+            // Add progress bar
+            const completed = careerGoals.filter(g => g.completed).length;
+            const total = careerGoals.length;
+            const progress = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+            const progressHTML = `
+                <div style="margin-top: 1rem;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <span>Career Progress</span>
+                        <span>${progress}%</span>
+                    </div>
+                    <div style="height: 8px; background: #e9ecef; border-radius: 4px; overflow: hidden;">
+                        <div style="height: 100%; width: ${progress}%; background: #4361ee; border-radius: 4px;"></div>
+                    </div>
+                </div>
+            `;
+            container.insertAdjacentHTML('beforeend', progressHTML);
+        }
+
+        // Load recent messages
+        function loadRecentMessages() {
+            const container = document.getElementById('messagesList');
+            container.innerHTML = '';
+
+            if (recentMessages.length === 0) {
+                container.innerHTML = '<p style="color: #666; text-align: center;">No messages yet</p>';
+                return;
+            }
+
+            recentMessages.forEach(msg => {
+                const msgElement = document.createElement('div');
+                msgElement.style.cssText = `
+                    padding: 0.75rem;
+                    border-bottom: 1px solid #eee;
+                    cursor: pointer;
+                    transition: background 0.3s ease;
+                `;
+                msgElement.onmouseenter = () => msgElement.style.background = '#f8f9ff';
+                msgElement.onmouseleave = () => msgElement.style.background = 'transparent';
+                msgElement.onclick = () => viewMessage(msg.from);
+                
+                msgElement.innerHTML = `
+                    <div style="font-weight: bold; color: #333;">${msg.from}</div>
+                    <div style="color: #666; font-size: 0.9rem; margin: 0.25rem 0;">${msg.message}</div>
+                    <div style="color: #999; font-size: 0.8rem;">${msg.time}</div>
+                `;
+                container.appendChild(msgElement);
+            });
+
+            // Add view all button
+            const viewAllBtn = document.createElement('button');
+            viewAllBtn.className = 'btn-secondary';
+            viewAllBtn.style.cssText = 'width: 100%; margin-top: 1rem; padding: 0.5rem;';
+            viewAllBtn.innerHTML = '<i class="fas fa-comments"></i> View All Messages';
+            viewAllBtn.onclick = viewMessages;
+            container.appendChild(viewAllBtn);
+        }
+
+        // Dashboard functions
+        function searchMentors() {
+            const searchTerm = document.getElementById('mentorSearch').value;
+            if (searchTerm) {
+                const filtered = mentors.filter(mentor => 
+                    mentor.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                    mentor.profession.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                    mentor.expertise.some(exp => exp.toLowerCase().includes(searchTerm.toLowerCase()))
+                );
+                
+                if (filtered.length > 0) {
+                    mentors = filtered;
+                    loadMentors();
+                    showNotification(`Found ${filtered.length} mentors`, 'success');
+                } else {
+                    showNotification('No mentors found with that search', 'info');
+                }
+            } else {
+                loadMentors();
+            }
+        }
+
+        function filterByExpertise(filter) {
+            // Update active filter button
+            document.querySelectorAll('.filter-tag').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            loadMentors(filter);
+        }
+
+        function viewMentor(mentorId) {
+            const mentor = mentors.find(m => m.id === mentorId);
+            if (mentor) {
+                alert(`Viewing ${mentor.name}'s profile\n\nExpertise: ${mentor.expertise.join(', ')}\nExperience: ${mentor.experience}\nRating: ${mentor.rating}/5\n\nIn real app, this would open detailed profile.`);
+            }
+        }
+
+        function requestSession(mentorId) {
+            const mentor = mentors.find(m => m.id === mentorId);
+            if (mentor) {
+                const date = prompt(`Request session with ${mentor.name}\nEnter preferred date (e.g., Jan 25, 2024):`);
+                if (date) {
+                    const topic = prompt('Enter session topic:');
+                    if (topic) {
+                        showNotification(`Session requested with ${mentor.name} on ${date}`, 'success');
+                    }
+                }
+            }
+        }
+
+        function joinSession(sessionId) {
+            showNotification('Joining session... In production, this would start video call.', 'info');
+        }
+
+        function reschedule(sessionId) {
+            const newDate = prompt('Enter new date and time for session:');
+            if (newDate) {
+                showNotification('Session rescheduled successfully', 'success');
+            }
+        }
+
+        function toggleGoal(goalId) {
+            const goal = careerGoals.find(g => g.id === goalId);
+            if (goal) {
+                goal.completed = !goal.completed;
+                loadCareerGoals();
+                
+                // Update stats
+                studentData.goalsCompleted = careerGoals.filter(g => g.completed).length;
+                document.getElementById('goalsCompleted').textContent = studentData.goalsCompleted;
+                
+                showNotification(`Goal "${goal.title}" ${goal.completed ? 'completed' : 'marked incomplete'}`, 'success');
+            }
+        }
+
+        // Quick action functions
+        function viewMessages() {
+            showNotification('Opening messages...', 'info');
+        }
+
+        function scheduleSession() {
+            const mentorName = prompt('Enter mentor name for session:');
+            if (mentorName) {
+                showNotification(`Session scheduling with ${mentorName}...`, 'info');
+            }
+        }
+
+        function viewGoals() {
+            showNotification('Opening career goals...', 'info');
+        }
+
+        function editProfile() {
+            window.location.href = 'profile-setup.html';
+        }
+
+        function viewMessage(mentorName) {
+            const message = prompt(`Message ${mentorName}:\n\nType your message here:`);
+            if (message) {
+                showNotification(`Message sent to ${mentorName}`, 'success');
+            }
+        }
+
+        // Toggle profile menu
+        function toggleProfileMenu() {
+            const dropdown = document.getElementById('profileDropdown');
+            dropdown.classList.toggle('show');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.profile-menu')) {
+                document.getElementById('profileDropdown').classList.remove('show');
+            }
+        });
+
+        // Logout function
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+
+        // Notification function
+        function showNotification(message, type = 'info') {
+            // Remove existing notification
+            const existing = document.querySelector('.notification-toast');
+            if (existing) existing.remove();
+            
+            // Create notification
+            const notification = document.createElement('div');
+            notification.className = `notification-toast ${type}`;
+            notification.innerHTML = `
+                <span>${message}</span>
+                <button onclick="this.parentElement.remove()">&times;</button>
+            `;
+            
+            // Style notification
+            notification.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                background: ${type === 'success' ? '#4CAF50' : type === 'error' ? '#f44336' : '#2196F3'};
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: 8px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                min-width: 300px;
+                z-index: 10000;
+                animation: slideInRight 0.3s ease;
+            `;
+            
+            // Close button style
+            notification.querySelector('button').style.cssText = `
+                background: none;
+                border: none;
+                color: white;
+                font-size: 1.5rem;
+                cursor: pointer;
+                margin-left: 1rem;
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.style.animation = 'slideOutRight 0.3s ease';
+                    setTimeout(() => notification.remove(), 300);
+                }
+            }, 5000);
+            
+            // Add animations
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideInRight {
+                    from {
+                        transform: translateX(100%);
+                        opacity: 0;
+                    }
+                    to {
+                        transform: translateX(0);
+                        opacity: 1;
+                    }
+                }
+                
+                @keyframes slideOutRight {
+                    from {
+                        transform: translateX(0);
+                        opacity: 1;
+                    }
+                    to {
+                        transform: translateX(100%);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+
+        // Initialize dashboard when page loads
+        document.addEventListener('DOMContentLoaded', initializeDashboard);
+    </script>
+</body>
+</html>
